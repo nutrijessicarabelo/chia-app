@@ -28,6 +28,52 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; backg
   --bg: #FFF9F5;
 }
 
+/* ── ACESSO GRÁTIS x PROGRAMA COMPLETO ── */
+.recipe-img { position:relative; }
+.lock-badge { position:absolute; top:6px; right:6px; font-size:14px; background:rgba(255,255,255,.92); border-radius:20px; padding:2px 6px; }
+.quick-card.is-locked::after { content:'🔒'; position:absolute; top:8px; right:8px; z-index:3; font-size:13px; background:rgba(255,255,255,.92); border-radius:20px; padding:3px 7px; }
+.free-banner { margin:0 16px 14px; background:#FFF0E6; border:1px solid #F5C9A6; color:#5C3A1E; border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.4; cursor:pointer; }
+.free-banner b { color:var(--orange-dark); }
+.lock-card { text-align:center; padding:28px 20px; display:flex; flex-direction:column; gap:12px; }
+.lock-title { font-size:19px; font-weight:800; }
+.lock-text { font-size:14px; color:#555; line-height:1.6; }
+.lock-link { font-size:13px; color:var(--orange-dark); font-weight:700; text-decoration:none; padding:6px; }
+.remind-btn { margin:0 0 14px; background:#1A1A2E; color:#fff; border:0; border-radius:12px; padding:10px 14px; font-size:13px; font-weight:700; cursor:pointer; }
+.logout-btn { display:block; margin:18px auto 8px; background:transparent; border:0; color:#aaa; font-size:13px; text-decoration:underline; cursor:pointer; }
+/* ── SEÇÃO MOUNJARO / GLP-1 ── */
+.glp-banner { display:flex; align-items:center; gap:14px; margin-bottom:16px; padding:16px; border-radius:18px; cursor:pointer; color:#fff; background:linear-gradient(135deg,#1F4E5F,#2E7D8C); box-shadow:0 4px 14px rgba(31,78,95,.25); }
+.glp-banner:active { transform:scale(.98); }
+.glp-banner .ic { font-size:34px; flex-shrink:0; }
+.glp-banner b { display:block; font-size:15px; }
+.glp-banner span { font-size:12px; opacity:.85; line-height:1.4; }
+.glp-aviso { background:#EAF4F6; border:1px solid #C5E0E5; color:#1F4E5F; border-radius:14px; padding:12px 14px; font-size:12.5px; line-height:1.5; margin-bottom:12px; }
+.glp-h { font-size:15px; font-weight:700; margin-bottom:8px; }
+.glp-big { font-size:22px; font-weight:800; color:#1F4E5F; line-height:1.2; }
+.glp-small { font-size:13px; color:#666; line-height:1.5; margin:6px 0 14px; }
+.glp-bar { height:10px; background:#F0E6D8; border-radius:10px; overflow:hidden; margin:6px 0; }
+.glp-bar > div { height:100%; background:linear-gradient(90deg,#2E7D8C,#4FB3BF); border-radius:10px; transition:width .3s; }
+.glp-bar.prot > div { background:linear-gradient(90deg,var(--orange),#F5A96A); }
+.glp-row { display:flex; justify-content:space-between; align-items:baseline; font-size:13px; font-weight:700; }
+.glp-row span:last-child { font-variant-numeric:tabular-nums; color:#555; font-weight:600; }
+.glp-chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 16px; }
+.glp-chip { border:1.5px solid #E8DCCB; background:#fff; color:#444; border-radius:20px; padding:7px 11px; font-size:12.5px; font-weight:600; cursor:pointer; }
+.glp-chip:active { background:var(--orange-light); }
+.glp-chip.sel { border-color:#2E7D8C; background:#EAF4F6; color:#1F4E5F; }
+.glp-dica { background:#FFF9F5; border-radius:12px; padding:12px 14px; font-size:13.5px; color:#444; line-height:1.6; margin-bottom:10px; }
+.glp-dica ul { margin:6px 0 0; padding-left:18px; }
+.glp-alerta { background:#FFF1F0; border:1px solid #F5C2BD; }
+.glp-alerta .glp-h { color:#B42318; }
+.glp-alerta li { font-size:13px; color:#5A1A14; line-height:1.55; }
+.glp-hist { display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid #FFF0E6; font-size:13px; }
+.glp-hist:last-child { border-bottom:0; }
+.glp-rec { padding:12px 0; border-bottom:1px solid #FFF0E6; cursor:pointer; display:flex; gap:12px; align-items:center; }
+.glp-rec:last-child { border-bottom:0; }
+.glp-rec .e { font-size:28px; }
+.glp-rec b { font-size:14px; display:block; }
+.glp-rec span { font-size:12px; color:#888; }
+.glp-nota { font-size:11px; color:#aaa; text-align:center; line-height:1.5; margin:4px 8px 12px; }
+.toast { position:fixed; left:16px; right:16px; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:2000; background:#1A1A1A; color:#fff; border-radius:14px; padding:12px 16px; font-size:14px; line-height:1.4; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+
 /* ══════════════════════════════════════
    LOGIN PAGE
 ══════════════════════════════════════ */
@@ -309,9 +355,10 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; backg
       <input class="login-input" type="email" id="login-email" placeholder="Seu melhor e-mail" autocomplete="email">
     </div>
 
-    <button class="login-btn" onclick="entrar()">Acessar meu programa ›</button>
+    <button class="login-btn" id="login-btn" onclick="entrar()">Entrar ›</button>
 
-    <div class="login-terms">Ao entrar você concorda com nossos termos de uso e privacidade.</div>
+    <div class="login-terms" style="margin-bottom:8px;">Já é aluna? Use o e-mail da compra para liberar o programa completo. Sem compra, você usa a versão gratuita.</div>
+    <div class="login-terms">Ao entrar você concorda com a nossa <a href="privacidade.html" style="color:inherit;">política de privacidade</a>.</div>
   </div>
 </div>
 
@@ -340,6 +387,8 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; backg
         </div>
       </div>
 
+      <div class="free-banner" id="free-banner" hidden onclick="mostrarBloqueio()">Você está na versão gratuita. <b>Já comprou? Libere seu acesso ›</b></div>
+
       <div class="stats-bar">
         <div class="stat-item"><div class="stat-num" id="stat-dias">1</div><div class="stat-label">Dias no app</div></div>
         <div class="stat-item"><div class="stat-num" id="stat-receitas">0</div><div class="stat-label">Receitas vistas</div></div>
@@ -348,6 +397,10 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; backg
 
       <div class="section-title">Acesso Rápido</div>
       <div style="height:6px"></div>
+      <div class="glp-banner" onclick="switchTab('glp1')">
+        <div class="ic">💉</div>
+        <div><b>Usa Mounjaro ou outra canetinha?</b><span>Diário da aplicação, metas de proteína e água e o que comer quando bate o enjoo</span></div>
+      </div>
       <div class="quick-grid">
         <div class="quick-card" onclick="switchTab('receitas')">
           <img src="VIDEOSCHIA.jpg" alt="Receitas">
@@ -435,8 +488,11 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; backg
         <div style="font-size:11px;opacity:.5;margin-bottom:4px;letter-spacing:1px;">EXCLUSIVO VIP</div>
         <div style="font-size:18px;font-weight:700;margin-bottom:8px;">Grupo com a Jéssica 🍰</div>
         <div style="font-size:13px;opacity:.75;margin-bottom:16px;line-height:1.5;">Tire dúvidas diretamente com a nutricionista. Dicas e receitas exclusivas toda semana.</div>
-        <a href="https://chat.whatsapp.com/KFiUt81vg6eHRGlxjW61BI" target="_blank" rel="noopener" style="display:inline-block;background:#25D366;color:white;text-decoration:none;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;">💬 Entrar no Grupo</a>
+        <a id="vip-link" href="https://chat.whatsapp.com/KFiUt81vg6eHRGlxjW61BI" target="_blank" rel="noopener" style="display:inline-block;background:#25D366;color:white;text-decoration:none;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;">💬 Entrar no Grupo</a>
+        <button id="vip-lock" hidden onclick="mostrarBloqueio()" style="background:rgba(255,255,255,.15);color:white;border:0;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;">🔒 Exclusivo para alunas</button>
       </div>
+
+      <button class="logout-btn" onclick="sair()">Sair da conta</button>
     </div>
 
     <!-- RECEITAS -->
@@ -462,6 +518,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; backg
     <div class="tab" id="tab-protocolo">
       <div class="back-header"><button class="back-btn" onclick="switchTab('home')">‹</button><div class="back-title">Protocolo 21 Dias 📅</div></div>
       <div class="section-sub">Toque no dia para ver o cardápio • ⭕ para marcar como feito</div>
+      <button class="remind-btn" id="remind-btn" hidden onclick="alternarLembrete()">🔔 Ativar lembrete diário</button>
       <div id="protocol-list"></div>
     </div>
 
@@ -697,6 +754,94 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; backg
       </div>
     </div>
 
+    <!-- MOUNJARO / GLP-1 -->
+    <div class="tab" id="tab-glp1">
+      <div class="back-header"><button class="back-btn" onclick="switchTab('home')">‹</button><div class="back-title">Mounjaro e canetinhas 💉</div></div>
+      <div class="section-sub">Para quem usa Mounjaro, Ozempic, Wegovy ou outra caneta GLP-1</div>
+
+      <div class="glp-aviso">Esta seção é um diário e um apoio de alimentação. Ela não substitui o seu médico: dose, troca de remédio e intervalo entre aplicações são sempre decisão dele.</div>
+
+      <div class="card">
+        <div class="glp-h">Próxima aplicação</div>
+        <div class="glp-big" id="glp-proxima">Nenhuma aplicação registrada</div>
+        <div class="glp-small" id="glp-local"></div>
+        <button class="btn-primary" onclick="abrirRegistroAplicacao()">💉 Registrar aplicação</button>
+        <button class="remind-btn" id="glp-remind" hidden onclick="alternarLembreteGlp()" style="width:100%;margin:10px 0 0;"></button>
+      </div>
+
+      <div class="card">
+        <div class="glp-h">📈 Meu rendimento</div>
+        <div id="glp-rend"></div>
+      </div>
+
+      <div class="card">
+        <div class="glp-h">Metas de hoje</div>
+        <div class="glp-small" id="glp-base"></div>
+        <div id="glp-peso-box" hidden style="display:flex;gap:8px;margin:-4px 0 14px;">
+          <input class="form-input" type="number" id="glp-peso" placeholder="Seu peso (kg)" step="0.1" style="padding:10px 12px;">
+          <button class="glp-chip" onclick="salvarPesoGlp()">Salvar</button>
+        </div>
+        <div class="glp-row"><span>💧 Água</span><span id="glp-agua-txt"></span></div>
+        <div class="glp-bar"><div id="glp-agua-bar"></div></div>
+        <div class="glp-chips">
+          <button class="glp-chip" onclick="somarGlp('agua',250)">+ 1 copo (250 ml)</button>
+          <button class="glp-chip" onclick="somarGlp('agua',500)">+ garrafinha (500 ml)</button>
+          <button class="glp-chip" onclick="somarGlp('agua',-250)">desfazer</button>
+        </div>
+        <div class="glp-row"><span>🥚 Proteína</span><span id="glp-prot-txt"></span></div>
+        <div class="glp-bar prot"><div id="glp-prot-bar"></div></div>
+        <div class="glp-chips" id="glp-prot-chips"></div>
+        <div class="glp-nota" style="text-align:left;margin:0;">Valores de proteína aproximados. As metas são uma referência geral; se você tem doença nos rins ou outra orientação, siga a do seu médico ou nutricionista.</div>
+      </div>
+
+      <div class="card">
+        <div class="glp-h">Como você está hoje?</div>
+        <div class="glp-small" style="margin-top:0;">Toque no que está sentindo para registrar e ver o que ajuda na alimentação.</div>
+        <div class="glp-chips" id="glp-sintomas"></div>
+        <div id="glp-dica"></div>
+        <div id="glp-sint-hist"></div>
+      </div>
+
+      <div class="card glp-alerta">
+        <div class="glp-h">🚨 Procure atendimento médico na hora se tiver</div>
+        <ul style="margin:0;padding-left:18px;">
+          <li>Dor forte na barriga que não passa, às vezes indo para as costas</li>
+          <li>Vômitos que não param ou não conseguir segurar nem líquidos</li>
+          <li>Sinais de desidratação: quase não urinar, tontura forte, boca muito seca</li>
+          <li>Dor do lado direito, embaixo das costelas, com febre ou pele/olhos amarelados</li>
+          <li>Inchaço no rosto, lábios ou garganta, ou falta de ar</li>
+        </ul>
+        <div class="glp-small" style="margin:10px 0 0;color:#5A1A14;">Emergência: ligue <b>192</b> (SAMU).</div>
+      </div>
+
+      <div class="card">
+        <div class="glp-h">Receitas para dias de pouco apetite</div>
+        <div class="glp-small" style="margin-top:0;">Porções pequenas, ricas em proteína e fáceis de comer, com chia.</div>
+        <div id="glp-receitas"></div>
+      </div>
+
+      <div class="card">
+        <div class="glp-h">Minhas aplicações</div>
+        <div id="glp-hist"></div>
+      </div>
+
+      <div class="glp-nota">Mounjaro é marca registrada da Eli Lilly; Ozempic e Wegovy, da Novo Nordisk. Este app não tem ligação com esses fabricantes.</div>
+    </div>
+
+    <!-- BLOQUEADO (versão gratuita) -->
+    <div class="tab" id="tab-bloqueado">
+      <div class="back-header"><button class="back-btn" onclick="switchTab('home')">‹</button><div class="back-title">Programa completo 🔒</div></div>
+      <div class="card lock-card">
+        <div style="font-size:44px;">🔒</div>
+        <div class="lock-title">Conteúdo exclusivo para alunas</div>
+        <div class="lock-text">Todas as receitas, o protocolo completo de 21 dias, os e-books, os bônus, o contador de calorias com IA e o grupo com a Jéssica fazem parte do programa Delícias com Chia.</div>
+        <div class="lock-text">Já é aluna? Confira seu acesso com o e-mail usado na compra.</div>
+        <input class="form-input" type="email" id="lock-email" placeholder="E-mail da compra" autocomplete="email">
+        <button class="btn-primary" id="lock-btn" onclick="reverificar()">Conferir meu acesso</button>
+        <a class="lock-link" id="lock-venda" href="venda.html">Conhecer o programa ›</a>
+      </div>
+    </div>
+
   </div>
 
   <!-- BOTTOM NAV -->
@@ -812,19 +957,34 @@ let S = JSON.parse(localStorage.getItem('chia') || 'null') || {
 function save(){ localStorage.setItem('chia', JSON.stringify(S)); }
 
 // ── LOGIN ─────────────────────────────────────────────────────
-function entrar() {
-  const email = document.getElementById('login-email').value.trim();
+async function entrar() {
+  const input = document.getElementById('login-email');
+  const email = input.value.trim().toLowerCase();
   if (!email || !email.includes('@')) {
-    document.getElementById('login-email').style.borderColor = '#E8731A';
-    document.getElementById('login-email').placeholder = 'Digite um e-mail válido!';
+    input.style.borderColor = '#E8731A';
+    input.value = '';
+    input.placeholder = 'Digite um e-mail válido!';
     return;
   }
+  const btn = document.getElementById('login-btn');
+  btn.disabled = true;
+  btn.textContent = 'Conferindo seu acesso…';
+  let premium = false, falhou = false;
+  if (LIBERAR_TODOS_TEMPORARIO) premium = true;
+  else { try { premium = await verificarAcesso(email); } catch (e) { falhou = true; } }
+  btn.disabled = false;
+  btn.textContent = 'Entrar ›';
+
   S.email = email;
+  S.premium = premium;
   if (!S.start) S.start = Date.now();
   save();
   document.getElementById('login-page').style.display = 'none';
   document.getElementById('app').style.display = 'flex';
   boot();
+  if (premium) aviso('Programa completo liberado. Bom proveito! 🎉');
+  else if (falhou) aviso('Não deu para conferir sua compra agora. Você está na versão gratuita; tente de novo pelo aviso em Início.');
+  else aviso('Você está na versão gratuita. Se já comprou, use o e-mail da compra.');
 }
 
 // Permite Enter no campo de email
@@ -847,6 +1007,8 @@ function boot() {
   renderExercises();
   renderProtocol();
   renderHistory();
+  marcarPremium();
+  renderGlp();
 }
 
 window.addEventListener('DOMContentLoaded', () => { if(S.email) boot(); });
@@ -874,7 +1036,7 @@ function renderStats() {
 function renderRecipes() {
   document.getElementById('recipe-grid').innerHTML = RECIPES.map((r,i) => `
     <div class="recipe-card" onclick="openRecipe(${i})">
-      <div class="recipe-img">${r.emoji}</div>
+      <div class="recipe-img">${r.emoji}${!isPremium() && i >= FREE_RECIPES ? '<span class="lock-badge">🔒</span>' : ''}</div>
       <div class="recipe-body">
         <div class="recipe-name">${r.name}</div>
         <div class="recipe-meta"><span>🔥 ${r.cal} cal</span><span>⏱ ${r.time}</span></div>
@@ -885,6 +1047,7 @@ function renderRecipes() {
 }
 
 function openRecipe(i) {
+  if (!isPremium() && i >= FREE_RECIPES) return mostrarBloqueio();
   const r = RECIPES[i];
   if (!S.seenRecipes.includes(i)){ S.seenRecipes.push(i); save(); renderStats(); }
   const videoHTML = r.video
@@ -933,7 +1096,7 @@ function markDone() { S.workouts++; save(); renderStats(); }
 function renderProtocol() {
   document.getElementById('protocol-list').innerHTML = PROTOCOL.map(p => {
     const done = S.doneDays.includes(p.d);
-    const title = p.d===21 ? '🎉 Dia Final — Celebre!' : p.d%7===0 ? '🎊 Dia Livre' : `Dia ${p.d}`;
+    const title = (p.d===21 ? '🎉 Dia Final — Celebre!' : p.d%7===0 ? '🎊 Dia Livre' : `Dia ${p.d}`) + (diaBloqueado(p.d) ? ' 🔒' : '');
     return `
     <div class="day-card">
       <div class="day-header" onclick="toggleDay(${p.d})">
@@ -949,8 +1112,8 @@ function renderProtocol() {
     </div>`; }).join('');
 }
 
-function toggleDay(d){ document.getElementById('dp-'+d).classList.toggle('open'); }
-function toggleDone(d){ S.doneDays.includes(d)?S.doneDays.splice(S.doneDays.indexOf(d),1):S.doneDays.push(d); save(); renderProtocol(); }
+function toggleDay(d){ if (diaBloqueado(d)) return mostrarBloqueio(); document.getElementById('dp-'+d).classList.toggle('open'); }
+function toggleDone(d){ if (diaBloqueado(d)) return mostrarBloqueio(); S.doneDays.includes(d)?S.doneDays.splice(S.doneDays.indexOf(d),1):S.doneDays.push(d); save(); renderProtocol(); }
 
 // ── PROGRESS ──────────────────────────────────────────────────
 let currentMood = '😊';
@@ -1034,6 +1197,8 @@ function redimensionarImagem(imgEl, maxSize = 800) {
 }
 
 async function analisarFoto() {
+  if (!isPremium()) return mostrarBloqueio();
+  if (!S.iaConsent) return pedirConsentimentoIA();
   const btn = document.getElementById('ia-btn');
   const loading = document.getElementById('ia-loading');
   const resultado = document.getElementById('ia-resultado');
@@ -1103,8 +1268,556 @@ function mostrarResultado(r) {
   document.getElementById('ia-resultado').style.display = 'block';
 }
 
-// ── SERVICE WORKER ────────────────────────────────────────────
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+// ── ACESSO: VERSÃO GRATUITA x PROGRAMA COMPLETO ───────────────
+const IS_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const SITE_URL = 'https://nutrijessicarabelo.github.io/chia-app/';
+const FREE_RECIPES = 4;   // receitas 1 a 4 abertas na versão gratuita
+const FREE_DAYS = 3;      // dias 1 a 3 do protocolo abertos na versão gratuita
+const PREMIUM_TABS = ['ebook', 'bonus', 'ia', 'cafe', 'semgluten', 'saladas'];
+
+// TEMPORÁRIO: enquanto a aba "Alunas" e o servidor não estão configurados, todo mundo entra liberado.
+// Quando a lista de compradoras estiver pronta, troque para false (e antes de enviar para a App Store).
+const LIBERAR_TODOS_TEMPORARIO = true;
+
+function isPremium() { return LIBERAR_TODOS_TEMPORARIO || S.premium === true; }
+function diaBloqueado(d) { return !isPremium() && d > FREE_DAYS; }
+
+// Quem já usava o app no navegador antes desta versão entrou pelo link de compra: mantém o acesso.
+if (!IS_NATIVE && S.email && S.premium === undefined) { S.premium = true; save(); }
+
+async function verificarAcesso(email) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 70000); // servidor gratuito pode levar até 1 min para acordar
+  try {
+    const r = await fetch(RENDER_URL + '/acesso/verificar', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }), signal: ctrl.signal
+    });
+    if (!r.ok) throw new Error('Erro ' + r.status);
+    return (await r.json()).liberado === true;
+  } finally { clearTimeout(timer); }
+}
+
+const _abrirAba = switchTab;
+switchTab = function (id) {
+  if (PREMIUM_TABS.includes(id) && !isPremium()) return mostrarBloqueio();
+  _abrirAba(id);
+};
+
+function mostrarBloqueio() {
+  const inp = document.getElementById('lock-email');
+  if (inp && !inp.value) inp.value = S.email || '';
+  closeModal();
+  _abrirAba('bloqueado');
+}
+
+async function reverificar() {
+  const inp = document.getElementById('lock-email');
+  const email = (inp.value || S.email || '').trim().toLowerCase();
+  if (!email.includes('@')) { inp.placeholder = 'Digite o e-mail da compra'; inp.focus(); return; }
+  const btn = document.getElementById('lock-btn');
+  btn.disabled = true; btn.textContent = 'Conferindo… (até 1 min na 1ª vez)';
+  try {
+    const ok = await verificarAcesso(email);
+    if (ok) {
+      S.email = email; S.premium = true; save();
+      boot(); _abrirAba('home');
+      aviso('Programa completo liberado. Bom proveito! 🎉');
+    } else {
+      aviso('Não encontramos uma compra com esse e-mail. Confira se é o mesmo e-mail usado no pagamento.');
+    }
+  } catch (e) {
+    aviso('Sem conexão com o servidor agora. Tente de novo em 1 minuto.');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Conferir meu acesso';
+  }
+}
+
+function marcarPremium() {
+  const p = isPremium();
+  document.querySelectorAll('.quick-card').forEach(c => {
+    const m = (c.getAttribute('onclick') || '').match(/switchTab\('(\w+)'\)/);
+    c.classList.toggle('is-locked', !!m && PREMIUM_TABS.includes(m[1]) && !p);
+  });
+  document.getElementById('free-banner').hidden = p;
+  document.getElementById('vip-link').style.display = p ? 'inline-block' : 'none';
+  document.getElementById('vip-lock').hidden = p;
+  // A Apple não permite indicar compra fora da loja dentro do app.
+  document.getElementById('lock-venda').hidden = IS_NATIVE;
+  document.getElementById('remind-btn').hidden = !IS_NATIVE;
+  atualizarLembrete();
+}
+
+function sair() {
+  S.email = ''; S.premium = false; save();
+  location.reload();
+}
+
+let _avisoTimer;
+function aviso(msg) {
+  let t = document.getElementById('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(_avisoTimer);
+  _avisoTimer = setTimeout(() => { t.hidden = true; }, 4500);
+}
+
+// ── CONSENTIMENTO DA IA (exigido pela Apple) ──────────────────
+function pedirConsentimentoIA() {
+  document.getElementById('modal-content').innerHTML = `
+    <div style="text-align:center;font-size:44px;margin-bottom:10px;">🤖</div>
+    <h2 style="font-size:19px;font-weight:700;margin-bottom:10px;text-align:center;">Antes de analisar sua foto</h2>
+    <div style="font-size:14px;color:#555;line-height:1.6;margin-bottom:18px;">
+      Para estimar as calorias, a foto do seu prato é enviada ao nosso servidor e analisada pela inteligência artificial Claude, da empresa Anthropic.
+      A foto é usada só para gerar a análise e não fica guardada por nós. Veja a <a href="privacidade.html" style="color:#E8731A;">política de privacidade</a>.
+    </div>
+    <button class="btn-primary" onclick="S.iaConsent=true;save();closeModal();analisarFoto();">Concordo, analisar foto</button>
+    <button onclick="closeModal()" style="display:block;width:100%;margin-top:10px;background:transparent;border:0;color:#888;font-size:14px;padding:10px;cursor:pointer;">Agora não</button>`;
+  openModal();
+}
+
+// ── RECURSOS DO APP NO IPHONE ─────────────────────────────────
+function plugin(nome) { return window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins[nome] : null; }
+
+function atualizarLembrete() {
+  const b = document.getElementById('remind-btn');
+  if (b) b.textContent = S.lembrete ? '🔕 Desligar lembrete diário (9h)' : '🔔 Ativar lembrete diário (9h)';
+}
+
+async function alternarLembrete() {
+  const LN = plugin('LocalNotifications');
+  if (!LN) return;
+  try {
+    if (S.lembrete) {
+      await LN.cancel({ notifications: [{ id: 21 }] });
+      S.lembrete = false; save(); atualizarLembrete();
+      aviso('Lembrete desligado.');
+      return;
+    }
+    const perm = await LN.requestPermissions();
+    if (perm.display !== 'granted') { aviso('Ative as notificações do app em Ajustes > Delícias com Chia.'); return; }
+    await LN.schedule({ notifications: [{
+      id: 21,
+      title: 'Delícias com Chia 🌿',
+      body: 'Bom dia! Confira o cardápio de hoje do seu protocolo.',
+      schedule: { on: { hour: 9, minute: 0 }, allowWhileIdle: true }
+    }] });
+    S.lembrete = true; save(); atualizarLembrete();
+    aviso('Pronto! Você vai receber um lembrete todo dia às 9h.');
+  } catch (e) {
+    aviso('Não foi possível configurar o lembrete.');
+  }
+}
+
+// PDFs e links externos: no iPhone abrem num navegador dentro do app, com botão "OK" para voltar.
+document.addEventListener('click', e => {
+  const a = e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a) return;
+  const href = a.getAttribute('href');
+  if (/\.pdf$/i.test(href)) {
+    if (!isPremium()) { e.preventDefault(); mostrarBloqueio(); return; }
+    if (IS_NATIVE) {
+      e.preventDefault();
+      const url = SITE_URL + href.split('/').map(encodeURIComponent).join('/');
+      const B = plugin('Browser');
+      if (B) B.open({ url }); else location.href = url;
+    }
+  } else if (IS_NATIVE && /^https?:/i.test(href)) {
+    e.preventDefault();
+    const B = plugin('Browser');
+    if (B) B.open({ url: href }); else location.href = href;
+  } else if (IS_NATIVE && href === 'privacidade.html') {
+    e.preventDefault();
+    const B = plugin('Browser');
+    if (B) B.open({ url: SITE_URL + 'privacidade.html' });
+  }
+}, true);
+
+// ── MOUNJARO / CANETAS GLP-1 ──────────────────────────────────
+// Tudo fica salvo só no celular (S.glp). Nada de cálculo de dose: isso é do médico.
+const GLP_LOCAIS = [
+  ['barriga-esq', 'Barriga, lado esquerdo'], ['barriga-dir', 'Barriga, lado direito'],
+  ['coxa-esq', 'Coxa esquerda'], ['coxa-dir', 'Coxa direita'],
+  ['braco-esq', 'Braço esquerdo (parte de trás)'], ['braco-dir', 'Braço direito (parte de trás)']
+];
+const GLP_PROTEINAS = [['Ovo', 6], ['Iogurte grego', 10], ['Frango 100 g', 30], ['Whey (1 dose)', 20], ['Queijo (2 fatias)', 10], ['Feijão (1 concha)', 7]];
+const GLP_SINTOMAS = {
+  enjoo: ['🤢 Enjoo', ['Faça refeições pequenas, a cada 3 horas, e pare ao sentir que está satisfeita.', 'Coma devagar e prefira comidas frias ou mornas, com pouco cheiro.', 'Evite fritura, comida gordurosa e muito doce.', 'Chá de gengibre gelado ou a vitamina gelada de banana com chia costumam cair bem.', 'Não deite logo depois de comer.']],
+  constipacao: ['🚽 Intestino preso', ['Aumente a água: a meta de hoje está no topo da tela.', 'Chia ajuda, mas sempre hidratada (deixe de molho) e com bastante água no dia.', 'Inclua fibras aos poucos: mamão, ameixa, aveia, verduras.', 'Uma caminhada leve ajuda o intestino a funcionar.']],
+  azia: ['🔥 Azia ou refluxo', ['Evite refeições grandes, principalmente à noite.', 'Espere 2 a 3 horas depois de comer para deitar.', 'Diminua café, álcool, refrigerante, pimenta e comidas muito ácidas.']],
+  diarreia: ['💧 Diarreia', ['Reforce a hidratação; soro de reidratação da farmácia ajuda a repor os sais.', 'Prefira comidas leves: arroz, batata, frango cozido, banana.', 'Evite gordura, leite e fibras em excesso até melhorar.']],
+  cansaco: ['😴 Cansaço ou fraqueza', ['Confira se você atingiu a proteína e a água de ontem: comer pouco demais causa fraqueza.', 'Não pule refeições, mesmo sem fome: faça lanches pequenos e proteicos.', 'Se vier com tontura forte ou desmaio, fale com o seu médico.']],
+  cabeca: ['🤕 Dor de cabeça', ['Muitas vezes é falta de água ou de comida: beba um copo de água agora.', 'Não fique mais de 4 horas sem comer algo pequeno.']],
+  bem: ['😊 Estou bem', ['Ótimo! Mantenha a proteína em todas as refeições para preservar os músculos enquanto o peso cai.']]
+};
+const GLP_RECEITAS = [
+  { e: '🍮', n: 'Pudim de chia proteico', p: '≈ 20 g de proteína', t: '5 min + 4 h na geladeira',
+    i: ['1 pote de iogurte natural ou grego (170 g)', '1 col. sopa de chia', '1 dose de whey de baunilha (ou 2 col. sopa de leite em pó)', 'Frutas vermelhas para servir'],
+    m: 'Misture tudo, leve à geladeira por pelo menos 4 horas e sirva gelado em porção pequena. Gelado costuma ser mais fácil em dias de enjoo.' },
+  { e: '🥤', n: 'Vitamina gelada de banana com chia', p: '≈ 15 g de proteína', t: '5 min',
+    i: ['200 ml de leite (ou bebida vegetal)', '1/2 banana congelada', '1 col. sopa de chia hidratada', '2 col. sopa de iogurte grego', 'Canela a gosto'],
+    m: 'Bata tudo no liquidificador e beba aos poucos, em goles pequenos.' },
+  { e: '🍳', n: 'Omelete de forno com chia', p: '≈ 18 g de proteína', t: '20 min',
+    i: ['2 ovos + 1 clara', '1 col. chá de chia', 'Espinafre ou tomate picado', 'Sal e ervas'],
+    m: 'Bata os ovos com a chia, junte os legumes e asse em forminhas a 180 °C por 15 minutos. Rende porções pequenas que dá para comer em duas vezes.' },
+  { e: '🍲', n: 'Caldo de frango desfiado com chia', p: '≈ 25 g de proteína', t: '30 min',
+    i: ['100 g de frango cozido e desfiado', '1 cenoura e 1 batata pequena', '1 col. chá de chia', 'Alho, cebola e cheiro-verde'],
+    m: 'Cozinhe os legumes com temperos, bata metade para engrossar, junte o frango e a chia no final. Leve, quentinho e fácil de digerir.' },
+  { e: '🍓', n: 'Overnight de aveia, chia e iogurte', p: '≈ 17 g de proteína', t: '5 min + 1 noite',
+    i: ['3 col. sopa de aveia', '1 col. sopa de chia', '1 pote de iogurte grego', '100 ml de leite', 'Morangos picados'],
+    m: 'Misture num pote, deixe na geladeira durante a noite e coma de manhã em porção pequena.' }
+];
+
+function hojeISO() { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+function esc(t) { return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function dataBR(iso) { const [a, m, d] = iso.split('-'); return d + '/' + m + '/' + a; }
+function diasEntre(a, b) { return Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 86400000); }
+function somarDias(iso, n) { const d = new Date(iso + 'T12:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+
+function glp() {
+  if (!S.glp) S.glp = { aplicacoes: [], sintomas: [], dia: { data: '', agua: 0, prot: 0 }, peso: null, lembrete: false };
+  if (S.glp.dia.data !== hojeISO()) S.glp.dia = { data: hojeISO(), agua: 0, prot: 0 };
+  return S.glp;
+}
+function pesoGlp() { return S.progress.length ? S.progress[S.progress.length - 1].peso : glp().peso; }
+
+function renderGlp() {
+  const g = glp();
+  const ultima = g.aplicacoes[g.aplicacoes.length - 1];
+  // Próxima aplicação (intervalo escolhido no registro; padrão semanal)
+  if (ultima) {
+    const prox = proximaData(), falta = diasEntre(hojeISO(), prox);
+    const dia = new Date(prox + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
+    document.getElementById('glp-proxima').textContent =
+      falta > 1 ? `${dia} · em ${falta} dias` : falta === 1 ? `Amanhã · ${dia}` : falta === 0 ? 'Hoje é dia de aplicação 💉' : `Atrasada há ${-falta} dia${falta === -1 ? '' : 's'}`;
+    document.getElementById('glp-local').innerHTML = `Última: ${dataBR(ultima.data)} · ${esc(nomeLocal(ultima.local))}${ultima.dose ? ' · ' + esc(ultima.dose) : ''}<br>Sugestão de local para a próxima: <b>${esc(nomeLocal(proximoLocal()))}</b> (trocar o local evita caroços e irritação).`;
+  } else {
+    document.getElementById('glp-proxima').textContent = 'Nenhuma aplicação registrada';
+    document.getElementById('glp-local').textContent = 'Registre sua última aplicação para o app contar os dias até a próxima e sugerir o rodízio do local.';
+  }
+  const rb = document.getElementById('glp-remind');
+  rb.hidden = !IS_NATIVE || !ultima;
+  rb.textContent = g.lembrete ? '🔕 Desligar lembrete da aplicação' : '🔔 Me lembrar no dia da aplicação (9h)';
+
+  // Metas
+  const peso = pesoGlp();
+  document.getElementById('glp-peso-box').hidden = !!peso;
+  document.getElementById('glp-peso-box').style.display = peso ? 'none' : 'flex';
+  const metaAgua = peso ? Math.round(peso * 35 / 50) * 50 : 2000;
+  const metaProt = peso ? Math.round(peso * 1.2) : null;
+  document.getElementById('glp-base').textContent = peso
+    ? `Com base no seu peso (${String(peso).replace('.', ',')} kg): água ≈ 35 ml por kg; proteína ≥ 1,2 g por kg, para proteger os músculos enquanto você emagrece.`
+    : 'Informe seu peso para calcular suas metas (ou registre em Meu Progresso).';
+  document.getElementById('glp-agua-txt').textContent = `${(g.dia.agua / 1000).toFixed(2).replace('.', ',')} de ${(metaAgua / 1000).toFixed(1).replace('.', ',')} L`;
+  document.getElementById('glp-agua-bar').style.width = Math.min(100, g.dia.agua / metaAgua * 100) + '%';
+  document.getElementById('glp-prot-txt').textContent = metaProt ? `${g.dia.prot} de ${metaProt} g` : `${g.dia.prot} g`;
+  document.getElementById('glp-prot-bar').style.width = metaProt ? Math.min(100, g.dia.prot / metaProt * 100) + '%' : '0%';
+  document.getElementById('glp-prot-chips').innerHTML =
+    GLP_PROTEINAS.map(([n, q]) => `<button class="glp-chip" onclick="somarGlp('prot',${q})">+ ${n} (${q} g)</button>`).join('') +
+    `<button class="glp-chip" onclick="desfazerProt()">desfazer</button>`;
+
+  // Sintomas
+  const hoje = g.sintomas.filter(s => s.data === hojeISO()).map(s => s.tipo);
+  document.getElementById('glp-sintomas').innerHTML = Object.entries(GLP_SINTOMAS)
+    .map(([k, v]) => `<button class="glp-chip ${hoje.includes(k) ? 'sel' : ''}" onclick="registrarSintoma('${k}')">${v[0]}</button>`).join('');
+  const ult = g.sintomas.slice(-6).reverse();
+  document.getElementById('glp-sint-hist').innerHTML = ult.length
+    ? '<div class="glp-small" style="margin:4px 0 0;"><b>Últimos registros:</b> ' + ult.map(s => `${dataBR(s.data).slice(0, 5)} ${GLP_SINTOMAS[s.tipo][0]}`).join(' · ') + '</div>' : '';
+
+  // Receitas (programa completo)
+  document.getElementById('glp-receitas').innerHTML = GLP_RECEITAS.map((r, i) => `
+    <div class="glp-rec" onclick="abrirReceitaGlp(${i})">
+      <div class="e">${r.e}</div>
+      <div style="flex:1;"><b>${r.n}${isPremium() ? '' : ' 🔒'}</b><span>${r.p} · ${r.t}</span></div>
+    </div>`).join('');
+
+  renderRendimento();
+
+  // Histórico
+  document.getElementById('glp-hist').innerHTML = g.aplicacoes.length
+    ? [...g.aplicacoes].reverse().slice(0, 12).map((a, idx) => `
+      <div class="glp-hist"><div><b>${dataBR(a.data)}</b><div style="color:#888;font-size:12px;">${esc(nomeLocal(a.local))}${a.dose ? ' · ' + esc(a.dose) : ''}</div></div>
+      <button class="glp-chip" onclick="apagarAplicacao(${g.aplicacoes.length - 1 - idx})" aria-label="Apagar registro">Apagar</button></div>`).join('')
+    : '<div class="glp-small" style="margin:0;">Seus registros aparecem aqui.</div>';
+}
+
+// ── RENDIMENTO: peso x dose ───────────────────────────────────
+function isoDeBR(br) { const [d, m, a] = String(br).split('/'); return `${a}-${m}-${d}`; }
+function fmtKg(n) { return n.toFixed(1).replace('.', ','); }
+function normDose(d) { return (d || '').toLowerCase().replace(/\s+/g, '').replace('.', ','); }
+
+function serieDePeso() {
+  return S.progress.map(p => ({ iso: isoDeBR(p.date), peso: Number(p.peso) }))
+    .filter(p => p.peso && /^\d{4}-\d{2}-\d{2}$/.test(p.iso))
+    .sort((a, b) => a.iso.localeCompare(b.iso));
+}
+
+// Agrupa as aplicações em fases com a mesma dose (ex.: 2,5 mg → 5 mg)
+function fasesDeDose() {
+  const ap = glp().aplicacoes.filter(a => a.dose);
+  const fases = [];
+  ap.forEach(a => {
+    const f = fases[fases.length - 1];
+    if (f && normDose(f.dose) === normDose(a.dose)) f.ultima = a.data;
+    else fases.push({ dose: a.dose, inicio: a.data, ultima: a.data });
+  });
+  fases.forEach((f, i) => { f.fim = fases[i + 1] ? fases[i + 1].inicio : hojeISO(); });
+  return fases;
+}
+
+function pesoPerto(serie, iso, fim) {
+  // Início da fase: último peso até a data (ou o primeiro depois, se não houver).
+  // Fim da fase: último peso até a data.
+  const antes = serie.filter(p => p.iso <= iso).slice(-1)[0];
+  if (fim) return antes || null;
+  return antes || serie.find(p => p.iso > iso) || null;
+}
+
+function calcularRendimento() {
+  const serie = serieDePeso();
+  if (serie.length < 2) return { serie, ok: false };
+  const ini = serie[0], fim = serie[serie.length - 1];
+  const dias = Math.max(1, diasEntre(ini.iso, fim.iso));
+  const perdido = ini.peso - fim.peso;
+  const fases = fasesDeDose().map(f => {
+    const a = pesoPerto(serie, f.inicio, false), b = pesoPerto(serie, f.fim, true);
+    const semanas = Math.max(0, diasEntre(f.inicio, f.fim)) / 7;
+    const ok = a && b && b.iso > a.iso;
+    const kg = ok ? a.peso - b.peso : null;
+    return { ...f, semanas, kg, porSemana: ok && semanas >= 1 ? kg / semanas : null };
+  });
+  return { serie, ok: true, ini, fim, dias, perdido, pct: perdido / ini.peso * 100, porSemana: perdido / (dias / 7), fases };
+}
+
+function graficoPeso(serie, fases) {
+  const W = 320, H = 150, pl = 34, pr = 10, pt = 12, pb = 22;
+  const t0 = new Date(serie[0].iso + 'T12:00').getTime(), t1 = new Date(serie[serie.length - 1].iso + 'T12:00').getTime();
+  const span = Math.max(1, t1 - t0);
+  const pesos = serie.map(p => p.peso);
+  let lo = Math.floor(Math.min(...pesos) - 1), hi = Math.ceil(Math.max(...pesos) + 1);
+  const x = iso => pl + (new Date(iso + 'T12:00').getTime() - t0) / span * (W - pl - pr);
+  const y = v => pt + (hi - v) / (hi - lo) * (H - pt - pb);
+  const pts = serie.map(p => `${x(p.iso).toFixed(1)},${y(p.peso).toFixed(1)}`).join(' ');
+  const marcas = fases.filter(f => f.inicio >= serie[0].iso && f.inicio <= serie[serie.length - 1].iso).map(f =>
+    `<line x1="${x(f.inicio)}" x2="${x(f.inicio)}" y1="${pt}" y2="${H - pb}" stroke="#2E7D8C" stroke-dasharray="3 3" stroke-width="1"/>
+     <text x="${x(f.inicio) + 3}" y="${pt + 9}" font-size="9" fill="#1F4E5F">${esc(f.dose)}</text>`).join('');
+  const meio = (lo + hi) / 2;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Gráfico do peso ao longo do tempo" style="display:block;margin:6px 0 4px;">
+    ${[hi, meio, lo].map(v => `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#F0E6D8" stroke-width="1"/><text x="${pl - 4}" y="${y(v) + 3}" font-size="9" fill="#999" text-anchor="end">${fmtKg(v).replace(',0', '')}</text>`).join('')}
+    ${marcas}
+    <polyline points="${pts}" fill="none" stroke="#E8731A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${serie.map((p, i) => `<circle cx="${x(p.iso)}" cy="${y(p.peso)}" r="${i === serie.length - 1 ? 4 : 2.5}" fill="${i === serie.length - 1 ? '#C45E10' : '#E8731A'}"/>`).join('')}
+    <text x="${pl}" y="${H - 6}" font-size="9" fill="#999">${dataBR(serie[0].iso).slice(0, 5)}</text>
+    <text x="${W - pr}" y="${H - 6}" font-size="9" fill="#999" text-anchor="end">${dataBR(serie[serie.length - 1].iso).slice(0, 5)}</text>
+  </svg>`;
+}
+
+function renderRendimento() {
+  const el = document.getElementById('glp-rend');
+  const r = calcularRendimento();
+  if (!r.ok) {
+    el.innerHTML = `<div class="glp-small" style="margin:0;">Registre seu peso em pelo menos 2 dias (no registro da aplicação ou em Meu Progresso) para ver quanto você perdeu, sua média por semana e a comparação entre as doses.</div>`;
+    return;
+  }
+  const sinal = r.perdido >= 0 ? '−' : '+';
+  const stat = (v, l) => `<div class="stat-item"><div class="stat-num" style="font-size:18px;">${v}</div><div class="stat-label">${l}</div></div>`;
+  let html = `<div class="stats-bar" style="margin:0 0 6px;">
+      ${stat(sinal + fmtKg(Math.abs(r.perdido)) + ' kg', 'desde ' + dataBR(r.ini.iso).slice(0, 5))}
+      ${stat(sinal + fmtKg(Math.abs(r.pct)) + '%', 'do peso inicial')}
+      ${stat(fmtKg(Math.abs(r.porSemana)) + ' kg', r.porSemana >= 0 ? 'perdidos por semana' : 'ganhos por semana')}
+    </div>
+    ${graficoPeso(r.serie, r.fases)}
+    <div class="glp-small" style="margin:0 0 12px;">${fmtKg(r.ini.peso)} kg → ${fmtKg(r.fim.peso)} kg em ${Math.round(r.dias / 7)} semana${Math.round(r.dias / 7) === 1 ? '' : 's'}. Linhas tracejadas = troca de dose.</div>
+    ${blocoMeta(r)}`;
+
+  const fases = r.fases.filter(f => f.kg !== null);
+  if (fases.length) {
+    const melhor = fases.filter(f => f.porSemana !== null).sort((a, b) => b.porSemana - a.porSemana)[0];
+    html += `<div style="font-size:13px;font-weight:700;margin-bottom:6px;">Comparação por dose</div>` +
+      fases.map(f => `<div class="glp-hist"><div><b>${esc(f.dose)}</b><div style="color:#888;font-size:12px;">${dataBR(f.inicio).slice(0, 5)} a ${dataBR(f.fim).slice(0, 5)} · ${fmtKg(f.semanas)} sem.</div></div>
+        <div style="text-align:right;"><b>${f.kg >= 0 ? '−' : '+'}${fmtKg(Math.abs(f.kg))} kg</b><div style="color:#888;font-size:12px;">${f.porSemana !== null ? fmtKg(Math.abs(f.porSemana)) + ' kg/sem.' : 'pouco tempo'}${f === melhor && fases.length > 1 ? ' ⭐' : ''}</div></div></div>`).join('') +
+      `<div class="glp-small" style="margin:8px 0 0;">É normal o ritmo mudar ao longo do tratamento. Use esta comparação para conversar com o seu médico, nunca para mudar a dose por conta própria.</div>`;
+  } else {
+    html += `<div class="glp-small" style="margin:0;">Anote a dose nas aplicações para comparar o rendimento de cada dose.</div>`;
+  }
+  html += `<button class="btn-primary" style="margin-top:14px;background:linear-gradient(135deg,#1F4E5F,#2E7D8C);box-shadow:none;" onclick="resumoMedico()">🩺 Resumo para levar ao médico</button>`;
+  el.innerHTML = html;
+}
+
+function textoResumoMedico() {
+  const g = glp(), r = calcularRendimento();
+  const linhas = ['Resumo do tratamento com caneta GLP-1', `Gerado em ${dataBR(hojeISO())} pelo app Delícias com Chia`, ''];
+  if (g.aplicacoes.length) {
+    linhas.push(`Aplicações registradas: ${g.aplicacoes.length} (de ${dataBR(g.aplicacoes[0].data)} a ${dataBR(g.aplicacoes[g.aplicacoes.length - 1].data)})`);
+    const fases = fasesDeDose();
+    if (fases.length) linhas.push('Doses: ' + fases.map(f => `${f.dose} desde ${dataBR(f.inicio)}`).join('; '));
+  }
+  if (r.ok) {
+    linhas.push(`Peso: ${fmtKg(r.ini.peso)} kg (${dataBR(r.ini.iso)}) → ${fmtKg(r.fim.peso)} kg (${dataBR(r.fim.iso)})`);
+    linhas.push(`Variação: ${r.perdido >= 0 ? '−' : '+'}${fmtKg(Math.abs(r.perdido))} kg (${fmtKg(Math.abs(r.pct))}%), média de ${fmtKg(Math.abs(r.porSemana))} kg por semana`);
+    r.fases.filter(f => f.kg !== null).forEach(f => linhas.push(`  • ${f.dose}: ${f.kg >= 0 ? '−' : '+'}${fmtKg(Math.abs(f.kg))} kg em ${fmtKg(f.semanas)} semanas`));
+  }
+  const desde = somarDias(hojeISO(), -30);
+  const cont = {};
+  g.sintomas.filter(s => s.data >= desde && s.tipo !== 'bem').forEach(s => { cont[s.tipo] = (cont[s.tipo] || 0) + 1; });
+  const sint = Object.entries(cont).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${GLP_SINTOMAS[k][0].replace(/^\S+\s/, '')} (${n} dia${n > 1 ? 's' : ''})`);
+  linhas.push('', 'Sintomas nos últimos 30 dias: ' + (sint.length ? sint.join(', ') : 'nenhum registrado'));
+  return linhas.join('\n');
+}
+
+function resumoMedico() {
+  const txt = textoResumoMedico();
+  document.getElementById('modal-content').innerHTML = `
+    <h2 style="font-size:20px;font-weight:700;margin-bottom:10px;">🩺 Resumo para o médico</h2>
+    <pre id="resumo-txt" style="white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.6;background:#FFF9F5;border-radius:12px;padding:14px;color:#333;margin-bottom:14px;">${esc(txt)}</pre>
+    <button class="btn-primary" onclick="compartilharResumo()">Compartilhar ou copiar</button>`;
+  openModal();
+}
+
+async function compartilharResumo() {
+  const txt = textoResumoMedico();
+  try {
+    if (navigator.share) { await navigator.share({ title: 'Resumo do tratamento', text: txt }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(txt); aviso('Resumo copiado. Cole no WhatsApp ou no e-mail para o seu médico.'); }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('resumo-txt')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); aviso('Texto selecionado: toque em Copiar.'); }
+}
+
+function nomeLocal(id) { const l = GLP_LOCAIS.find(x => x[0] === id); return l ? l[1] : 'Local não informado'; }
+function proximoLocal() {
+  const ap = glp().aplicacoes, ult = ap[ap.length - 1];
+  const i = ult ? GLP_LOCAIS.findIndex(x => x[0] === ult.local) : -1;
+  return GLP_LOCAIS[(i + 1) % GLP_LOCAIS.length][0];
+}
+
+function abrirRegistroAplicacao() {
+  const sug = proximoLocal(), ult = glp().aplicacoes.slice(-1)[0];
+  document.getElementById('modal-content').innerHTML = `
+    <h2 style="font-size:20px;font-weight:700;margin-bottom:14px;">💉 Registrar aplicação</h2>
+    <div class="form-group"><label class="form-label" for="glp-data">Data</label>
+      <input class="form-input" type="date" id="glp-data" value="${hojeISO()}" max="${hojeISO()}"></div>
+    <div class="form-group"><label class="form-label" for="glp-loc">Local</label>
+      <select class="form-input" id="glp-loc">${GLP_LOCAIS.map(([id, n]) => `<option value="${id}" ${id === sug ? 'selected' : ''}>${n}${id === sug ? ' (sugerido)' : ''}</option>`).join('')}</select></div>
+    <div class="form-group"><label class="form-label" for="glp-int">Próxima aplicação em</label>
+      <select class="form-input" id="glp-int">${[[7, '7 dias (semanal)'], [5, '5 dias'], [10, '10 dias'], [14, '14 dias'], [1, '1 dia (diária)']].map(([d, n]) => `<option value="${d}" ${d === intervaloAtual() ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    <div class="form-group"><label class="form-label" for="glp-dose">Dose prescrita (opcional)</label>
+      <input class="form-input" type="text" id="glp-dose" maxlength="30" placeholder="Ex.: 2,5 mg" value="${ult && ult.dose ? esc(ult.dose) : ''}"></div>
+    <div style="font-size:12px;color:#888;margin:-4px 0 14px;line-height:1.5;">Anote a dose que o seu médico receitou. O app não sugere nem muda doses.</div>
+    <div class="form-group"><label class="form-label" for="glp-peso-ap">Peso hoje em kg (opcional)</label>
+      <input class="form-input" type="number" step="0.1" id="glp-peso-ap" placeholder="Ex.: 82,4"></div>
+    <div style="font-size:12px;color:#888;margin:-4px 0 14px;line-height:1.5;">Pesar no dia da aplicação, de manhã e em jejum, deixa a comparação mais justa.</div>
+    <button class="btn-primary" onclick="salvarAplicacao()">Salvar</button>`;
+  openModal();
+}
+
+function salvarAplicacao() {
+  const data = document.getElementById('glp-data').value || hojeISO();
+  const g = glp();
+  const peso = parseFloat(String(document.getElementById('glp-peso-ap').value).replace(',', '.'));
+  g.aplicacoes.push({ data, local: document.getElementById('glp-loc').value, dose: document.getElementById('glp-dose').value.trim(), intervalo: parseInt(document.getElementById('glp-int').value, 10) || 7 });
+  g.aplicacoes.sort((a, b) => a.data.localeCompare(b.data));
+  if (peso >= 30 && peso <= 300) {
+    // Vai para o mesmo histórico de "Meu Progresso", ordenado por data
+    S.progress.push({ date: dataBR(data), peso, cintura: '-', mood: '💉' });
+    S.progress.sort((a, b) => isoDeBR(a.date).localeCompare(isoDeBR(b.date)));
+    renderHistory();
+  }
+  save(); closeModal(); renderGlp();
+  if (g.lembrete) agendarLembreteGlp();
+  aviso('Aplicação registrada. Próxima em ' + dataBR(proximaData()) + '.');
+}
+
+function apagarAplicacao(i) { glp().aplicacoes.splice(i, 1); save(); renderGlp(); }
+
+function somarGlp(tipo, q) { const d = glp().dia; d[tipo] = Math.max(0, d[tipo] + q); if (tipo === 'prot') (d.protLog = d.protLog || []).push(q); save(); renderGlp(); }
+function desfazerProt() { const d = glp().dia; const q = (d.protLog || []).pop(); if (q) d.prot = Math.max(0, d.prot - q); save(); renderGlp(); }
+
+function salvarPesoGlp() {
+  const v = parseFloat(String(document.getElementById('glp-peso').value).replace(',', '.'));
+  if (!v || v < 30 || v > 300) { aviso('Digite seu peso em kg, por exemplo 78,5.'); return; }
+  glp().peso = v; save(); renderGlp();
+}
+
+function registrarSintoma(tipo) {
+  const g = glp();
+  if (!g.sintomas.some(s => s.data === hojeISO() && s.tipo === tipo)) { g.sintomas.push({ data: hojeISO(), tipo }); g.sintomas = g.sintomas.slice(-120); save(); }
+  renderGlp();
+  const [titulo, dicas] = GLP_SINTOMAS[tipo];
+  document.getElementById('glp-dica').innerHTML = `<div class="glp-dica"><b>${titulo}: o que ajuda</b><ul>${dicas.map(d => `<li>${d}</li>`).join('')}</ul></div>`;
+}
+
+function abrirReceitaGlp(i) {
+  if (!isPremium()) return mostrarBloqueio();
+  const r = GLP_RECEITAS[i];
+  document.getElementById('modal-content').innerHTML = `
+    <div style="text-align:center;font-size:52px;margin-bottom:10px;">${r.e}</div>
+    <h2 style="font-size:20px;font-weight:700;margin-bottom:6px;">${r.n}</h2>
+    <div style="font-size:13px;color:#aaa;margin-bottom:14px;">🥚 ${r.p} · ⏱ ${r.t}</div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:8px;">🛒 Ingredientes</div>
+    ${r.i.map(x => `<div style="font-size:14px;padding:8px 0;border-bottom:1px solid #FFF0E6;color:#444;">• ${x}</div>`).join('')}
+    <div style="font-size:15px;font-weight:700;margin:16px 0 8px;">👩‍🍳 Modo de preparo</div>
+    <div style="font-size:14px;color:#555;line-height:1.6;">${r.m}</div>`;
+  openModal();
+}
+
+function intervaloAtual() { const u = glp().aplicacoes.slice(-1)[0]; return (u && u.intervalo) || 7; }
+function proximaData() { const u = glp().aplicacoes.slice(-1)[0]; return u ? somarDias(u.data, u.intervalo || 7) : null; }
+
+async function agendarLembreteGlp() {
+  // Lembrete único na data da próxima aplicação, refeito a cada novo registro (funciona com qualquer intervalo)
+  const LN = plugin('LocalNotifications'), prox = proximaData();
+  if (!LN || !prox) return false;
+  await LN.cancel({ notifications: [{ id: 22 }] });
+  const quando = new Date(prox + 'T09:00:00');
+  if (quando <= new Date()) return true;
+  await LN.schedule({ notifications: [{ id: 22, title: 'Dia da aplicação 💉', body: 'Hoje é dia da sua caneta. Sugestão de local: ' + nomeLocal(proximoLocal()) + '.', schedule: { at: quando, allowWhileIdle: true } }] });
+  return true;
+}
+
+// ── META DE PESO E PREVISÃO ───────────────────────────────────
+function definirMeta() {
+  const v = parseFloat(String(document.getElementById('glp-meta').value).replace(',', '.'));
+  if (!v || v < 30 || v > 300) { aviso('Digite a meta em kg, por exemplo 70.'); return; }
+  glp().meta = v; save(); renderGlp();
+}
+
+function blocoMeta(r) {
+  const meta = glp().meta;
+  if (!meta) return `<div style="display:flex;gap:8px;align-items:center;margin:0 0 12px;">
+      <input class="form-input" type="number" step="0.1" id="glp-meta" placeholder="Meta de peso (kg)" style="padding:10px 12px;">
+      <button class="glp-chip" onclick="definirMeta()">Definir meta</button></div>`;
+  const falta = r.fim.peso - meta;
+  if (falta <= 0) return `<div class="glp-dica">🎉 <b>Meta de ${fmtKg(meta)} kg alcançada!</b> Converse com o seu médico sobre os próximos passos. <a href="#" onclick="glp().meta=null;save();renderGlp();return false;" style="color:var(--orange-dark);">Mudar meta</a></div>`;
+  // Ritmo das últimas 4 semanas (mais realista que a média desde o início)
+  const desde = somarDias(r.fim.iso, -28);
+  const base = r.serie.filter(p => p.iso <= desde).slice(-1)[0] || r.serie[0];
+  const semanas = diasEntre(base.iso, r.fim.iso) / 7;
+  const ritmo = semanas >= 1 ? (base.peso - r.fim.peso) / semanas : r.porSemana;
+  const pct = Math.max(0, Math.min(100, (r.ini.peso - r.fim.peso) / (r.ini.peso - meta) * 100));
+  let prev = 'Com o ritmo atual parado, ainda não dá para prever a data.';
+  if (ritmo > 0.05) {
+    const data = new Date(somarDias(r.fim.iso, Math.round(falta / ritmo * 7)) + 'T12:00');
+    prev = `No ritmo das últimas semanas (${fmtKg(ritmo)} kg/sem.), você chega lá por volta de <b>${data.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</b>.`;
+  }
+  return `<div class="glp-row"><span>🎯 Meta: ${fmtKg(meta)} kg</span><span>faltam ${fmtKg(falta)} kg</span></div>
+    <div class="glp-bar prot"><div style="width:${pct}%"></div></div>
+    <div class="glp-small" style="margin:4px 0 12px;">${prev} É só uma estimativa: o ritmo costuma diminuir com o tempo. <a href="#" onclick="glp().meta=null;save();renderGlp();return false;" style="color:var(--orange-dark);">Mudar meta</a></div>`;
+}
+
+async function alternarLembreteGlp() {
+  const LN = plugin('LocalNotifications'), g = glp();
+  if (!LN) return;
+  try {
+    if (g.lembrete) { await LN.cancel({ notifications: [{ id: 22 }] }); g.lembrete = false; save(); renderGlp(); aviso('Lembrete da aplicação desligado.'); return; }
+    const perm = await LN.requestPermissions();
+    if (perm.display !== 'granted') { aviso('Ative as notificações do app em Ajustes > Delícias com Chia.'); return; }
+    await agendarLembreteGlp();
+    g.lembrete = true; save(); renderGlp(); aviso('Pronto! Você vai ser lembrada às 9h no dia da aplicação.');
+  } catch (e) { aviso('Não foi possível configurar o lembrete.'); }
+}
+
+// ── SERVICE WORKER (só no navegador) ──────────────────────────
+if ('serviceWorker' in navigator && !IS_NATIVE) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>

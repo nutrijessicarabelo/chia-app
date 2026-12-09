@@ -1,0 +1,58 @@
+# Compila o app Delícias com Chia para iPhone num Mac na nuvem (Codemagic)
+# e envia direto para o TestFlight / App Store Connect.
+#
+# Antes da primeira compilação, no Codemagic:
+#  1. Teams > Integrations > Developer Portal: cadastre a chave da API do App Store Connect
+#     com o nome exato "Chave App Store" (veja COMO_PUBLICAR_IOS.md).
+#  2. Troque APP_STORE_APPLE_ID abaixo pelo "Apple ID" do app (App Store Connect > App > Informações do app).
+
+workflows:
+  ios-app-store:
+    name: Delícias com Chia - App Store
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Chave App Store
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.nutrijessicarabelo.deliciascomchia
+      vars:
+        XCODE_WORKSPACE: ios/App/App.xcworkspace
+        XCODE_SCHEME: App
+        APP_STORE_APPLE_ID: 0000000000
+      node: 20
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Instalar dependências
+        script: npm install
+      - name: Montar o app e o projeto iOS
+        script: |
+          npm run build
+          npx cap add ios
+          npx capacitor-assets generate --ios
+          npx cap sync ios
+      - name: Permissões, criptografia e somente iPhone
+        script: |
+          PLIST=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Usamos a câmera para você fotografar o seu prato no contador de calorias.'" $PLIST
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'Usamos suas fotos para você escolher a imagem do prato no contador de calorias.'" $PLIST
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" $PLIST
+          # App só para iPhone (dispensa capturas de tela de iPad)
+          sed -i '' 's/TARGETED_DEVICE_FAMILY = "1,2";/TARGETED_DEVICE_FAMILY = 1;/g' ios/App/App.xcodeproj/project.pbxproj
+      - name: Certificados de assinatura
+        script: xcode-project use-profiles
+      - name: Número da compilação
+        script: |
+          cd ios/App
+          ULTIMO=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          agvtool new-version -all $(($ULTIMO + 1))
+      - name: Gerar o arquivo do app (.ipa)
+        script: xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

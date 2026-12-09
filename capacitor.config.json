@@ -1,0 +1,14 @@
+{
+  "appId": "com.nutrijessicarabelo.deliciascomchia",
+  "appName": "Delícias com Chia",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#1A1A1A"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#E8731A"
+    }
+  }
+}
